@@ -137,6 +137,23 @@ impl Site for HausAuensee<'_> {
         let eventim = Eventim::new(self.eventim_slug.as_str(), http);
         let has_metal_band = HasMetalBands {};
 
+        let mut misc_result = self.load_events(http, "7");
+        for evt in misc_result.iter_mut() {
+            if eventim.is_it_metal(evt.borrow()) {
+                hard_heavy.push(evt.clone());
+                continue;
+            }
+
+            for band in evt.bands.iter_mut() {
+                spirit_of_metal::find_band(band, http);
+                metallum::find_band(band, http);
+            }
+
+            if has_metal_band.is_it_metal(evt.borrow()) {
+                hard_heavy.push(evt.clone());
+            }
+        }
+
         let mut misc_result = self.load_events(http, "9");
         for evt in misc_result.iter_mut() {
             if eventim.is_it_metal(evt.borrow()) {
