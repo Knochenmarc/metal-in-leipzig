@@ -8,9 +8,6 @@ use reqwest::header::{HeaderMap, HeaderValue};
 use reqwest::{header, Error};
 use serde_json::Value;
 
-pub(crate) mod date;
-pub(crate) mod image;
-
 pub struct Http {
     client: Client,
 }

@@ -1,7 +1,7 @@
 use std::borrow::Borrow;
 use std::collections::HashMap;
 
-use crate::tools::date::parse_short_date;
+use crate::date::parse_short_date;
 use crate::{Event, Http, Location, Site};
 use html_escape::decode_html_entities;
 use regex::Regex;

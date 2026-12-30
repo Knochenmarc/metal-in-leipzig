@@ -3,7 +3,7 @@ use html_escape::decode_html_entities;
 use regex::Regex;
 use std::borrow::Borrow;
 
-use crate::tools::date::parse_german_date;
+use crate::date::parse_german_date;
 use crate::{Event, Http, Location, Site};
 
 const URL: &str = "https://hellraiser-leipzig.de";

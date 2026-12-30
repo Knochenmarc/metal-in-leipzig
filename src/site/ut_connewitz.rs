@@ -3,8 +3,8 @@ use std::borrow::Borrow;
 use chrono::{Datelike, NaiveDate};
 use regex::Regex;
 
+use crate::date::parse_english_date;
 use crate::site::{metallum, spirit_of_metal, Filter, HasMetalBands};
-use crate::tools::date::parse_english_date;
 use crate::{Event, Http, Location, Site};
 
 pub(crate) struct UTConnewitz<'l> {

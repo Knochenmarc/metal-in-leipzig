@@ -26,10 +26,12 @@ use crate::site::ut_connewitz::UTConnewitz;
 use crate::site::wavegothictreffen::WaveGothicTreffen;
 use crate::site::werk2::Werk2;
 use crate::site::Site;
-use crate::tools::image::optimize_image;
 use crate::tools::Http;
+use image::optimize_image;
 
+pub(crate) mod date;
 mod event;
+pub(crate) mod image;
 mod renderer;
 mod site;
 mod tools;

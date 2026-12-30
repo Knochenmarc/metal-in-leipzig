@@ -2,7 +2,7 @@ use std::borrow::Borrow;
 
 use regex::Regex;
 
-use crate::tools::date::parse_short_date;
+use crate::date::parse_short_date;
 use crate::{Event, Http, Location, Site};
 
 const URL: &str = "https://www.werk-2.de";

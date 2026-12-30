@@ -3,8 +3,8 @@ use lazy_static::lazy_static;
 use regex::Regex;
 use serde_json::{Map, Value};
 
+use crate::date::parse_iso_datetime;
 use crate::site::parse_linked_data_events;
-use crate::tools::date::parse_iso_datetime;
 use crate::tools::Http;
 
 pub fn fetch_tixforgigs_events<'l>(

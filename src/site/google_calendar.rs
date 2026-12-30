@@ -2,8 +2,8 @@ use chrono::{Months, NaiveDateTime};
 use serde_json::Value;
 use urlencoding::encode;
 
+use crate::date::{get_today, parse_iso_date, parse_iso_datetime};
 use crate::event::{Event, Location};
-use crate::tools::date::{get_today, parse_iso_date, parse_iso_datetime};
 use crate::tools::Http;
 
 fn fetch_events(http: &Http, developer_key: String, calendar_id: String) -> Value {

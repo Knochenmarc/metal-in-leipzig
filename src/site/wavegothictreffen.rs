@@ -2,9 +2,9 @@ use chrono::Timelike;
 use regex::Regex;
 use std::borrow::Borrow;
 
+use crate::date::parse_german_date;
 use crate::event::{Event, EventType, Location};
 use crate::site::{metallum, spirit_of_metal, Filter, HasMetalBands, Site};
-use crate::tools::date::parse_german_date;
 use crate::tools::Http;
 
 pub struct WaveGothicTreffen<'l> {
