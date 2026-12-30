@@ -69,7 +69,7 @@ impl Site for WaveGothicTreffen<'_> {
                     event.add_band(name.to_string());
                     for band in event.bands.iter_mut() {
                         spirit_of_metal::find_band(band, http);
-                        metallum::find_band(band, http);
+                        metallum::find_band(band);
                     }
 
                     if has_metal_band.is_it_metal(event.borrow()) {

@@ -2,6 +2,14 @@
 name = "metal-in-leipzig"
 version = "0.1.0"
 edition = "2021"
+default-run = "metal-in-leipzig"
+
+[[bin]]
+name = "metal-in-leipzig"
+
+[[bin]]
+name = "metallum_dump"
+path = "src/metallum_dump.rs"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
@@ -13,6 +21,7 @@ html-escape = "0.2"
 lazy_static = "1"
 regex = "1"
 reqwest = { version = "0.12", features = ["blocking", "native-tls", "native-tls-vendored", "native-tls-alpn", "gzip", "deflate"] }
+rusqlite = "0.44.0"
 serde = "1.0"
 serde_json = "1.0"
 serde_json5 = "0.2.1"

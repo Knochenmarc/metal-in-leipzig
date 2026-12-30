@@ -136,7 +136,7 @@ impl Site for Felsenkeller<'_> {
             } else {
                 for band in evt.bands.iter_mut() {
                     spirit_of_metal::find_band(band, http);
-                    metallum::find_band(band, http);
+                    metallum::find_band(band);
                 }
 
                 if has_metal_band.is_it_metal(evt.borrow())
