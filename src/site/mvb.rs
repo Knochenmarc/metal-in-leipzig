@@ -59,7 +59,8 @@ impl Site for MVB<'_> {
                         .as_object()
                         .unwrap();
                     let info = self.get_value(fields, "info");
-                    if info.to_lowercase().contains("metal") {
+                    if info.to_lowercase().contains("metal") || info.to_lowercase().contains("rock")
+                    {
                         let img = self.get_value(fields, "img");
                         let img = if img.is_empty() { None } else { Some(img) };
                         result.push(Event::new(
