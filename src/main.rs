@@ -36,7 +36,7 @@ mod renderer;
 mod site;
 mod tools;
 
-const BLOCKLIST: &[&str] = &["2026-12-04-qi-PUR", "2027-04-09-ha-PA69"];
+const BLOCKLIST: &[&str] = &["2027-03-07-tt-NESS", "2027-04-09-ha-PA69"];
 
 fn parse_args(sites: Vec<Box<dyn Site>>) -> Vec<Box<dyn Site>> {
     let args: Vec<String> = env::args().collect();
