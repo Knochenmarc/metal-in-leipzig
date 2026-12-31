@@ -35,12 +35,18 @@ jobs:
           magick -version
 
       - name: Cache flyers
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: public/flyer
           key: flyer-${{ steps.date.outputs.date }}
 
-      - uses: actions/cache@v5
+      - name: Restore Metallum Dump
+        uses: actions/cache/restore@v6
+        with:
+          path: data/
+          key: database-${{ steps.date.outputs.date }}
+
+      - uses: actions/cache@v6
         name: Cache Rust
         with:
           path: |
