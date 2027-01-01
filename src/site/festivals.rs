@@ -92,16 +92,16 @@ impl Site for Festivals<'_> {
         let mut inflammen = Event::new(
             "In Flammen Open Air".to_string(),
             NaiveDateTime::new(
-                NaiveDate::from_ymd_opt(2026, 7, 9).unwrap(),
+                NaiveDate::from_ymd_opt(2027, 7, 15).unwrap(),
                 NaiveTime::default(),
             ),
             self.location.borrow(),
             "https://www.in-flammen.com/".to_string(),
             // Some("https://image.jimcdn.com/app/cms/image/transf/none/path/sfa7e4f2e650d1c8b/image/i2ae80efdbf3f5e44/version/1613414208/image.jpg".to_string()),
-            Some("https://image.jimcdn.com/app/cms/image/transf/none/path/sfa7e4f2e650d1c8b/image/ia34d6e16771779ee/version/1778095185/image.jpg".to_string()),
+            Some("https://image.jimcdn.com/app/cms/image/transf/none/path/sfa7e4f2e650d1c8b/image/if1c63a0e75aa452b/version/1798806745/image.jpg".to_string()),
         );
         inflammen.end_date = Some(NaiveDateTime::new(
-            NaiveDate::from_ymd_opt(2026, 7, 11).unwrap(),
+            NaiveDate::from_ymd_opt(2027, 7, 17).unwrap(),
             NaiveTime::from_hms_opt(23, 59, 00).unwrap(),
         ));
         festivals.push(inflammen);
@@ -109,15 +109,15 @@ impl Site for Festivals<'_> {
         let mut impericon = Event::new(
             "Impericon Festival".to_string(),
             NaiveDateTime::new(
-                NaiveDate::from_ymd_opt(2026, 6, 26).unwrap(),
+                NaiveDate::from_ymd_opt(2027, 6, 25).unwrap(),
                 NaiveTime::default(),
             ),
             self.location.borrow(),
-            "https://www.impericon.com/de/festival".to_string(),
-            Some("https://www.impericon.com/cdn/shop/files/20260407_imp_fest_2026_vo8_microsite_fullsize.jpg".to_string()),
+            "https://www.impericon.com/de/pages/festival".to_string(),
+            Some("https://www.impericon.com/cdn/shop/files/20261208_impfest27_vo5_microsite_fullsize_desktop_de.jpg".to_string()),
         );
         impericon.end_date = Some(NaiveDateTime::new(
-            NaiveDate::from_ymd_opt(2026, 6, 27).unwrap(),
+            NaiveDate::from_ymd_opt(2027, 6, 26).unwrap(),
             NaiveTime::from_hms_opt(23, 59, 00).unwrap(),
         ));
         festivals.push(impericon);
@@ -125,15 +125,15 @@ impl Site for Festivals<'_> {
         let mut full_rewind = Event::new(
             "Full Rewind".to_string(),
             NaiveDateTime::new(
-                NaiveDate::from_ymd_opt(2026, 7, 30).unwrap(),
+                NaiveDate::from_ymd_opt(2027, 8, 19).unwrap(),
                 NaiveTime::default(),
             ),
             self.location.borrow(),
             "https://full-rewind.de/".to_string(),
-            Some("https://cdn.shopify.com/s/files/1/0778/0528/9815/files/260330-FRF2026-Bands_Ankundigung.jpg".to_string()),
+            Some("https://cdn.shopify.com/s/files/1/0778/0528/9815/files/260922-Full-Rewind_Webseite-Header.jpg".to_string()),
         );
         full_rewind.end_date = Some(NaiveDateTime::new(
-            NaiveDate::from_ymd_opt(2026, 8, 1).unwrap(),
+            NaiveDate::from_ymd_opt(2027, 8, 21).unwrap(),
             NaiveTime::from_hms_opt(23, 59, 00).unwrap(),
         ));
         festivals.push(full_rewind);
@@ -141,18 +141,18 @@ impl Site for Festivals<'_> {
         let mut nexus = Event::new(
             "NEXUS - Nerd Rock Festival".to_string(),
             NaiveDateTime::new(
-                NaiveDate::from_ymd_opt(2026, 9, 18).unwrap(),
+                NaiveDate::from_ymd_opt(2027, 9, 17).unwrap(),
                 NaiveTime::default(),
             ),
             self.location.borrow(),
             "https://www.nexo-nerd-expo.com/".to_string(),
             Some(
-                "https://ugc.production.linktr.ee/f2acc9af-3a53-434c-afe9-1716ad1440ce_image.png"
+                "https://de.concerts-metal.com/images/flyers/202612/1796576183--Nexus-Festival-2027.webp"
                     .to_string(),
             ),
         );
         nexus.end_date = Some(NaiveDateTime::new(
-            NaiveDate::from_ymd_opt(2026, 9, 20).unwrap(),
+            NaiveDate::from_ymd_opt(2027, 9, 19).unwrap(),
             NaiveTime::from_hms_opt(23, 59, 00).unwrap(),
         ));
         festivals.push(nexus);
@@ -164,7 +164,7 @@ impl Site for Festivals<'_> {
                 NaiveTime::default(),
             ),
             self.location.borrow(),
-            "https://metalpest.de//".to_string(),
+            "https://metalpest.de/".to_string(),
             Some(
                 "https://metalpest.de/wp-content/uploads/2025/05/metalpest-logo-white-1.png"
                     .to_string(),
