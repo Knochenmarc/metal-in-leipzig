@@ -61,7 +61,7 @@ fn is_ld_event(doc: &Value) -> bool {
 fn parse_linked_data_events(html: &str) -> Vec<Value> {
     lazy_static! {
         static ref REG: Regex =
-            Regex::new(r#"(?si)<script type=[""']application/ld\+json[""']>(.*?)</script>"#)
+            Regex::new(r#"(?si)<script type=[""']application/ld(?:\+|&#x2B;)json[""'].*?>(.*?)</script>"#)
                 .unwrap();
 
         // bandcommunity: spotify plugin breaks json
