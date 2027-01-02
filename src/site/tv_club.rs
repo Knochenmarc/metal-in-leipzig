@@ -1,13 +1,9 @@
-use crate::date::parse_iso_date;
+use crate::date::parse_iso_datetime;
 use crate::event::{Event, Location};
 use crate::site::{metallum, spirit_of_metal, Filter, HasMetalBands, Site};
 use crate::tools::Http;
-use chrono::Months;
 use regex::Regex;
-use reqwest::header::HeaderMap;
-use serde_json::Value;
 use std::borrow::Borrow;
-use std::collections::HashMap;
 
 pub(crate) struct TVClub<'l> {
     location: Location<'l, 'l, 'l>,
@@ -31,49 +27,11 @@ impl Site for TVClub<'_> {
     }
 
     fn fetch_events(&self, http: &Http) -> Vec<Event> {
-        let html = http.get("https://www.tv-club-leipzig.de/events/").unwrap();
-
-        let api_settings_reg = Regex::new(r"(?i)var wpApiSettings = (\{.+});").unwrap();
-        let api_settings = api_settings_reg
-            .captures(&html)
-            .unwrap()
-            .get(1)
-            .unwrap()
-            .as_str();
-        let api_settings: Value = serde_json::from_str(api_settings).unwrap();
-
-        let mut request_headers = HeaderMap::new();
-        request_headers.insert("X-Requested-With", "XMLHttpRequest".parse().unwrap());
-
-        let mut payload = HashMap::new();
-        payload.insert(
-            "_wpnonce",
-            api_settings.get("nonce").unwrap().as_str().unwrap(),
-        );
-        payload.insert("queryAttr[postType]", "post");
-        payload.insert("queryAttr[queryPreset]", "");
-        payload.insert("queryAttr[taxonomyRelation]", "AND");
-        payload.insert("queryAttr[selectedCategories][]", "25"); // events?
-        payload.insert("queryAttr[postsPerPage]", "-1");
-        payload.insert("queryAttr[postsOrderBy]", "date");
-        payload.insert("queryAttr[postsOrder]", "desc");
-        payload.insert("queryAttr[postsSearch]", "");
-        payload.insert("queryAttr[postsOffset]", "0");
-        payload.insert("queryAttr[isExcludeCurrent]", "false");
-        payload.insert("queryAttr[isExcludeSticky]", "false");
-        payload.insert("queryAttr[currentPostId]", "233");
-        payload.insert("queryAttr[fImgSize]", "full");
-        payload.insert("queryAttr[metaDateFormat]", "Y-m-d");
-        payload.insert("queryAttr[isExcerptFromContent]", "false");
-        payload.insert("queryAttr[excerptLength]", "255");
-        payload.insert("pageNumber", "1");
-        payload.insert("action", "apbPosts");
-
-        let json = http.post_json(
-            "https://www.tv-club-leipzig.de/wp-admin/admin-ajax.php",
-            payload,
-            request_headers,
-        );
+        let json = http
+            .get_json(
+                "https://www.tv-club-leipzig.de/wp-json/wp/v2/posts?categories=25&per_page=50",
+            )
+            .unwrap();
 
         let title_reg = Regex::new(r"(?i)\s+am\s+\d\d\.\d\d\.?\d?\d?\d?\d?").unwrap();
         let today = chrono::Utc::now().date_naive();
@@ -81,18 +39,19 @@ impl Site for TVClub<'_> {
         let mut result: Vec<Event> = vec![];
         let has_metal_band = HasMetalBands {};
 
-        for v in json
-            .get("data")
-            .unwrap()
-            .as_object()
-            .unwrap()
-            .get("posts")
-            .unwrap()
-            .as_array()
-            .unwrap()
-            .iter()
-        {
-            let mut title = v.get("title").unwrap().as_str().unwrap().to_string();
+        for v in json.as_array().unwrap().iter() {
+            let v = v.as_object().unwrap();
+
+            let mut title = v
+                .get("title")
+                .unwrap()
+                .as_object()
+                .unwrap()
+                .get("rendered")
+                .unwrap()
+                .as_str()
+                .unwrap()
+                .to_string();
             let lowered_title = title.to_lowercase();
             if lowered_title.contains("party")
                 || lowered_title.contains("semester")
@@ -106,64 +65,55 @@ impl Site for TVClub<'_> {
             title = title.replace(" im TV-Club Leipzig", "");
             let title = title_reg.replace_all(&title, "").to_string();
 
-            let date = v.get("dateGMT").unwrap().as_str().unwrap().to_string();
+            let date = v.get("date_gmt").unwrap().as_str().unwrap().to_string();
             if date == "0000-00-00 00:00:00" {
                 continue;
             }
-            let date = date.get(0..10).unwrap().to_string();
-            let date = parse_iso_date(date.as_str());
-            // all dates are somehow of the previous year
-            let date = date.checked_add_months(Months::new(12)).unwrap();
+            let date = parse_iso_datetime(date.as_str()).unwrap();
+            //     // all dates are somehow of the previous year
+            //     let date = date.checked_add_months(Months::new(12)).unwrap();
             if today.gt(date.date().borrow()) {
                 continue;
             }
-
-            let img = v
-                .get("thumbnail")
+            //
+            //     let img = v
+            //         .get("thumbnail")
+            //         .unwrap()
+            //         .as_object()
+            //         .unwrap()
+            //         .get("url")
+            //         .unwrap();
+            //     let img = (img.as_str()).map(|str| str.to_string());
+            //
+            let content = v
+                .get("content")
                 .unwrap()
                 .as_object()
                 .unwrap()
-                .get("url")
-                .unwrap();
-            let img = (img.as_str()).map(|str| str.to_string());
-
-            let mut excerpt = v.get("excerpt").unwrap().as_str().unwrap().to_string();
-            if excerpt.is_empty() {
-                let page_data = http
-                    .get_json(
-                        format!(
-                            "https://www.tv-club-leipzig.de/wp-json/wp/v2/posts/{}",
-                            v.get("id").unwrap()
-                        )
-                        .as_str(),
-                    )
-                    .unwrap();
-                excerpt = page_data
-                    .get("excerpt")
-                    .unwrap()
-                    .as_object()
-                    .unwrap()
-                    .get("rendered")
-                    .unwrap()
-                    .to_string();
-            }
-            let lowered_excerpt = excerpt.to_lowercase();
+                .get("rendered")
+                .unwrap()
+                .as_str()
+                .unwrap()
+                .to_string();
+            let lowered_content = content.to_lowercase();
 
             let mut event = Event::new(
                 title.clone(),
                 date,
                 self.location.borrow(),
                 v.get("link").unwrap().as_str().unwrap().to_string(),
-                img,
+                None,
             );
 
-            if event.name.contains("Heavy Crisis Festival") || lowered_excerpt.contains("metal") {
+            if event.name.contains("Heavy Crisis Festival") || lowered_content.contains("metal") {
                 result.push(event);
             } else {
                 event.add_band(title);
                 for band in event.bands.iter_mut() {
-                    spirit_of_metal::find_band(band, http);
                     metallum::find_band(band);
+                    if band.metallum_link.is_none() {
+                        spirit_of_metal::find_band(band, http);
+                    }
                 }
                 if has_metal_band.is_it_metal(event.borrow()) {
                     result.push(event);
