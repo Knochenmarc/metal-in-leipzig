@@ -13,10 +13,12 @@ pub struct Eventim {
 }
 
 impl Eventim {
-    pub fn new(venue: &str, http: &Http) -> Self {
+    pub fn new(venue: &str) -> Self {
         lazy_static! {
             static ref REG: Regex = Regex::new(r#"<link rel="next" href="(.*?)""#).unwrap();
         }
+
+        let http = Http::new(false, true);
 
         let mut collected_events: Vec<Value> = Vec::new();
 

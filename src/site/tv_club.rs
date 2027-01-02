@@ -22,11 +22,11 @@ impl TVClub<'_> {
 }
 
 impl Site for TVClub<'_> {
-    fn get_location(&self) -> &Location {
+    fn get_location(&self) -> &Location<'_, '_, '_> {
         self.location.borrow()
     }
 
-    fn fetch_events(&self, http: &Http) -> Vec<Event> {
+    fn fetch_events(&self, http: &Http) -> Vec<Event<'_>> {
         let json = http
             .get_json(
                 "https://www.tv-club-leipzig.de/wp-json/wp/v2/posts?categories=25&per_page=50",

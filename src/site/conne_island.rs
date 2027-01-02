@@ -11,18 +11,16 @@ use crate::tools::Http;
 
 pub struct ConneIsland<'l> {
     location: Location<'l, 'l, 'l>,
-    insecure_http: Http,
 }
 
 impl<'a> ConneIsland<'_> {
-    pub(crate) fn new(insecure_http: Http) -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             location: Location {
                 slug: "ci",
                 name: "Conne Island",
                 website: "https://conne-island.de",
             },
-            insecure_http,
         }
     }
 }
@@ -42,8 +40,7 @@ impl<'a> Site for ConneIsland<'_> {
                 .unwrap();
         let strip_html = Regex::new("(?si)</?.*?>").unwrap();
 
-        let xml = self
-            .insecure_http
+        let xml = http
             .get("https://conne-island.de/rss.php?genre=Metal")
             .unwrap();
         for item in xml_reg.captures_iter(xml.as_str()) {
@@ -68,8 +65,7 @@ impl<'a> Site for ConneIsland<'_> {
                 .url
                 .replace("https://www.conne-island.de/termin/nr", "")
                 .replace(".html", "");
-            let ticket_info = self
-                .insecure_http
+            let ticket_info = http
                 .get(format!("https://conne-island.de/ticket_info.php?nr={}", id).as_str())
                 .unwrap();
 

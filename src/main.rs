@@ -36,7 +36,14 @@ mod renderer;
 mod site;
 mod tools;
 
-const BLOCKLIST: &[&str] = &["2027-03-07-tt-NESS", "2027-04-09-ha-PA69"];
+const BLOCKLIST: &[&str] = &[
+    "2027-02-06-ut-NIKITA CURTIS (Record Release Show) + NIL",
+    "2027-03-07-tt-NESS",
+    "2027-04-04-fk-Fantasy",
+    "2027-04-09-ha-PA69",
+    "2027-09-10-fk-Sophia",
+    "2027-11-20-fk-Hänsel",
+];
 
 fn parse_args(sites: Vec<Box<dyn Site>>) -> Vec<Box<dyn Site>> {
     let args: Vec<String> = env::args().collect();
@@ -56,7 +63,7 @@ fn parse_args(sites: Vec<Box<dyn Site>>) -> Vec<Box<dyn Site>> {
 fn main() {
     stderrlog::new().module(module_path!()).init().unwrap();
 
-    let http = Http::new(false);
+    let http = Http::new(false, false);
 
     let today = chrono::Utc::now()
         .with_time(NaiveTime::default())
@@ -72,7 +79,7 @@ fn main() {
         Box::new(Arena::new_quarterback()),
         Box::new(Arena::new_red_bull()),
         Box::new(Bandcommunity::new()),
-        Box::new(ConneIsland::new(Http::new(true))),
+        Box::new(ConneIsland::new()),
         Box::new(Darkflower::new()),
         Box::new(Festivals::new()),
         Box::new(Felsenkeller::new()),

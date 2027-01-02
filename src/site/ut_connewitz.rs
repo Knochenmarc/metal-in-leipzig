@@ -23,13 +23,12 @@ impl UTConnewitz<'_> {
     }
 }
 impl Site for UTConnewitz<'_> {
-    fn get_location(&self) -> &Location {
+    fn get_location(&self) -> &Location<'_, '_, '_> {
         self.location.borrow()
     }
 
-    fn fetch_events(&self, http: &Http) -> Vec<Event> {
+    fn fetch_events(&self, http: &Http) -> Vec<Event<'_>> {
         let mut result = Vec::new();
-        let mut has_sinister_purpose = false;
 
         let split_name = Regex::new(r"(?i), | (with|&|\+) special guests?:?\s?| & | \+ ").unwrap();
         let clear_name = Regex::new(r" \(.*?\)$").unwrap();
@@ -135,41 +134,16 @@ impl Site for UTConnewitz<'_> {
                 }
 
                 for band in evt.bands.iter_mut() {
-                    spirit_of_metal::find_band(band, http);
                     metallum::find_band(band);
+                    if band.metallum_link.is_none() {
+                        spirit_of_metal::find_band(band, http);
+                    }
                 }
 
                 if has_metal_bands.is_it_metal(evt.borrow()) {
                     result.push(evt);
                 }
-
-                if date.format("%Y-%m-%d").to_string() == "2025-04-04"
-                    || date.format("%Y-%m-%d").to_string() == "2025-04-05"
-                {
-                    has_sinister_purpose = true;
-                }
             }
-        }
-
-        if !has_sinister_purpose {
-            let mut evt = Event::new(
-                "A Sinister Purpose 7".parse().unwrap(),
-                NaiveDate::from_ymd_opt(2025, 4, 4)
-                    .unwrap()
-                    .and_hms_opt(0, 0, 0)
-                    .unwrap(),
-                self.location.borrow(),
-                "https://intoendlesschaos.de/a-sinister-purpose-7-final-edition/".to_string(),
-                Some(
-                    "https://intoendlesschaos.de/wp-content/uploads/2024/11/ASP-VII-poster.jpg"
-                        .to_string(),
-                ),
-            );
-            evt.end_date = NaiveDate::from_ymd_opt(2025, 4, 5)
-                .unwrap()
-                .and_hms_opt(23, 59, 59);
-
-            result.push(evt);
         }
 
         result

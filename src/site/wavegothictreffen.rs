@@ -24,11 +24,11 @@ impl WaveGothicTreffen<'_> {
 }
 
 impl Site for WaveGothicTreffen<'_> {
-    fn get_location(&self) -> &Location {
+    fn get_location(&self) -> &Location<'_, '_, '_> {
         self.location.borrow()
     }
 
-    fn fetch_events(&self, http: &Http) -> Vec<Event> {
+    fn fetch_events(&self, http: &Http) -> Vec<Event<'_>> {
         let mut result = Vec::new();
 
         if let Ok(html) = http.get("https://www.wave-gotik-treffen.de/prog/celebrant.php") {

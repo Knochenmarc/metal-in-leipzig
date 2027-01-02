@@ -35,7 +35,7 @@ impl Site for Anker<'_> {
         let mut result = Vec::new();
         let mut collected_events = Vec::new();
 
-        let eventim = Eventim::new("der-anker-leipzig-7330", http);
+        let eventim = Eventim::new("der-anker-leipzig-7330");
 
         let html = http
             .get("https://anker-leipzig.de/va/veranstaltungen/")
@@ -58,10 +58,7 @@ impl Site for Anker<'_> {
                 None,
             );
 
-            if !collected_events.contains(&url.to_string())
-                && (evt.name.contains("Winds & Woods Festival")
-                    || eventim.is_it_metal(evt.borrow()))
-            {
+            if !collected_events.contains(&url.to_string()) && eventim.is_it_metal(evt.borrow()) {
                 let sub_html = http.get(url).unwrap();
                 let data_events = parse_linked_data_events(sub_html.as_str());
                 if !data_events.is_empty() {

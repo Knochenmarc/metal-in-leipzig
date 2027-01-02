@@ -134,7 +134,7 @@ impl Site for HausAuensee<'_> {
     fn fetch_events(&self, http: &Http) -> Vec<Event> {
         let mut hard_heavy = self.load_events(http, "15");
 
-        let eventim = Eventim::new(self.eventim_slug.as_str(), http);
+        let eventim = Eventim::new(self.eventim_slug.as_str());
         let has_metal_band = HasMetalBands {};
 
         let mut misc_result = self.load_events(http, "7");
@@ -145,8 +145,10 @@ impl Site for HausAuensee<'_> {
             }
 
             for band in evt.bands.iter_mut() {
-                spirit_of_metal::find_band(band, http);
                 metallum::find_band(band);
+                if band.metallum_link.is_none() {
+                    spirit_of_metal::find_band(band, http);
+                }
             }
 
             if has_metal_band.is_it_metal(evt.borrow()) {
@@ -162,8 +164,10 @@ impl Site for HausAuensee<'_> {
             }
 
             for band in evt.bands.iter_mut() {
-                spirit_of_metal::find_band(band, http);
                 metallum::find_band(band);
+                if band.metallum_link.is_none() {
+                    spirit_of_metal::find_band(band, http);
+                }
             }
 
             if has_metal_band.is_it_metal(evt.borrow()) {

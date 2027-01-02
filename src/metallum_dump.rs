@@ -1,6 +1,8 @@
 use crate::tools::Http;
 use regex::Regex;
 use rusqlite::Connection;
+use std::thread;
+use std::time::Duration;
 
 mod tools;
 
@@ -8,7 +10,7 @@ fn main() {
     let mut start_index = 0;
     let mut total_count = 300;
 
-    let http = Http::new(false);
+    let http = Http::new(false, false);
 
     let sqlite = Connection::open("data/metallum.db").unwrap();
     sqlite.execute("DROP TABLE IF EXISTS bands;", ()).unwrap();
@@ -55,5 +57,8 @@ fn main() {
                 .unwrap();
         }
         start_index += 200;
+
+        // https://www.metal-archives.com/robots.txt dictates a crawl delay of 3 seconds. Let's respect that. :)
+        thread::sleep(Duration::from_secs(3));
     }
 }

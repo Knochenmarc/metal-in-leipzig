@@ -13,9 +13,9 @@ pub struct Http {
 }
 
 impl Http {
-    pub(crate) fn new(accepts_invalid_certs: bool) -> Http {
+    pub(crate) fn new(accepts_invalid_certs: bool, spoof_user_agent: bool) -> Http {
         let mut headers = HeaderMap::new();
-        headers.insert(header::ACCEPT, HeaderValue::from_static("text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"));
+        headers.insert(header::ACCEPT, HeaderValue::from_static("application/ld+json,text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"));
         headers.insert(
             header::ACCEPT_LANGUAGE,
             HeaderValue::from_static("de,en-US;q=0.7,en;q=0.3"),
@@ -30,11 +30,16 @@ impl Http {
             HeaderValue::from_static("1"),
         );
 
+        let user_agent = match spoof_user_agent {
+            true => {
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+            }
+            false => "metal-in-leipzig.de (https://github.com/Knochenmarc/metal-in-leipzig)",
+        };
+
         let builder = ClientBuilder::new()
             .default_headers(headers)
-            .user_agent(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
-            )
+            .user_agent(user_agent)
             .timeout(Duration::from_secs(60))
             .pool_max_idle_per_host(0) // https://github.com/hyperium/hyper/issues/2136#issuecomment-861826148
             .danger_accept_invalid_certs(accepts_invalid_certs);
