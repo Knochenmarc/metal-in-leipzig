@@ -11,7 +11,6 @@ pub(crate) mod bandcommunity;
 pub(crate) mod conne_island;
 pub(crate) mod darkflower;
 mod eventim;
-mod facebook;
 pub(crate) mod felsenkeller;
 pub(crate) mod festivals;
 pub(crate) mod forum;
