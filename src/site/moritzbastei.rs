@@ -24,11 +24,11 @@ impl Moritzbastei<'_> {
 }
 
 impl Site for Moritzbastei<'_> {
-    fn get_location(&self) -> &Location {
+    fn get_location(&self) -> &Location<'_, '_, '_> {
         self.location.borrow()
     }
 
-    fn fetch_events(&self, http: &Http) -> Vec<Event> {
+    fn fetch_events(&self, http: &Http) -> Vec<Event<'_>> {
         let mut result = Vec::new();
 
         let security_token = {

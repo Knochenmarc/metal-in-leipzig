@@ -29,7 +29,7 @@ impl Darkflower<'_> {
             .contains("metal")
     }
 
-    fn build_event(&self, item: &Map<String, Value>, floor: &str) -> Event {
+    fn build_event(&self, item: &Map<String, Value>, floor: &str) -> Event<'_> {
         // jep, da gibts nen Typo in der api >.<
         let flyer = item.get(&("flyerFloor".to_owned() + floor));
         let image = flyer.unwrap().as_object().map(|flyer| {
@@ -72,11 +72,11 @@ impl Darkflower<'_> {
 }
 
 impl Site for Darkflower<'_> {
-    fn get_location(&self) -> &Location {
+    fn get_location(&self) -> &Location<'_, '_, '_> {
         self.location.borrow()
     }
 
-    fn fetch_events(&self, http: &Http) -> Vec<Event> {
+    fn fetch_events(&self, http: &Http) -> Vec<Event<'_>> {
         let mut result = Vec::new();
 
         let html = http.get("https://darkflower.de/terminkalender").unwrap();

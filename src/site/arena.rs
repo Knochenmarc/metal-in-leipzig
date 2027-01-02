@@ -57,11 +57,11 @@ impl Arena<'_> {
 }
 
 impl Site for Arena<'_> {
-    fn get_location(&self) -> &Location {
+    fn get_location(&self) -> &Location<'_, '_, '_> {
         self.location.borrow()
     }
 
-    fn fetch_events(&self, http: &Http) -> Vec<Event> {
+    fn fetch_events(&self, http: &Http) -> Vec<Event<'_>> {
         let mut result = Vec::new();
 
         let eventim = Eventim::new(self.eventim_id);

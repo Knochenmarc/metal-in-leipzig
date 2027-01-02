@@ -1,6 +1,5 @@
 use std::borrow::Borrow;
 
-use chrono::NaiveDateTime;
 
 use crate::event::{Event, Location};
 use crate::site::Site;
@@ -23,12 +22,12 @@ impl ZeitgeschichtlichesForum<'_> {
 }
 
 impl Site for ZeitgeschichtlichesForum<'_> {
-    fn get_location(&self) -> &Location {
+    fn get_location(&self) -> &Location<'_, '_, '_> {
         self.location.borrow()
     }
 
-    fn fetch_events(&self, _http: &Http) -> Vec<Event> {
-        let mut result = Vec::new();
+    fn fetch_events(&self, _http: &Http) -> Vec<Event<'_>> {
+        let result = Vec::new();
 
         // let event = Event::new(
         //     "Heavy Metal nach dem Mauerfall".to_string(),

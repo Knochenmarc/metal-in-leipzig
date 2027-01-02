@@ -26,11 +26,11 @@ impl Felsenkeller<'_> {
 }
 
 impl Site for Felsenkeller<'_> {
-    fn get_location(&self) -> &Location {
+    fn get_location(&self) -> &Location<'_, '_, '_> {
         self.location.borrow()
     }
 
-    fn fetch_events(&self, http: &Http) -> Vec<Event> {
+    fn fetch_events(&self, http: &Http) -> Vec<Event<'_>> {
         let mut result = Vec::new();
 
         let eventim = Eventim::new("felsenkeller-leipzig-7394");

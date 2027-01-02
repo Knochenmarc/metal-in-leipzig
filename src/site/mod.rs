@@ -15,7 +15,6 @@ pub(crate) mod felsenkeller;
 pub(crate) mod festivals;
 pub(crate) mod forum;
 pub(crate) mod geyserhaus;
-mod google_calendar;
 pub(crate) mod haus_auensee;
 pub(crate) mod hellraiser;
 mod metallum;
@@ -32,8 +31,8 @@ pub(crate) mod wavegothictreffen;
 pub(crate) mod werk2;
 
 pub trait Site {
-    fn get_location(&self) -> &Location;
-    fn fetch_events(&self, http: &Http) -> Vec<Event>;
+    fn get_location(&self) -> &Location<'_, '_, '_>;
+    fn fetch_events(&self, http: &Http) -> Vec<Event<'_>>;
 }
 
 trait Filter {

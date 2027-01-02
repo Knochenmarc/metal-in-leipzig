@@ -1,6 +1,6 @@
 use std::borrow::Borrow;
 
-use chrono::{Datelike, NaiveDate};
+use chrono::Datelike;
 use regex::Regex;
 
 use crate::date::parse_english_date;

@@ -38,7 +38,7 @@ impl HausAuensee<'_> {
 }
 
 impl HausAuensee<'_> {
-    fn load_events(&self, http: &Http, category: &str) -> Vec<Event> {
+    fn load_events(&self, http: &Http, category: &str) -> Vec<Event<'_>> {
         // same backend as https://www.mawi-concert.de/
 
         let mut result = Vec::new();
@@ -127,11 +127,11 @@ impl HausAuensee<'_> {
 }
 
 impl Site for HausAuensee<'_> {
-    fn get_location(&self) -> &Location {
+    fn get_location(&self) -> &Location<'_, '_, '_> {
         self.location.borrow()
     }
 
-    fn fetch_events(&self, http: &Http) -> Vec<Event> {
+    fn fetch_events(&self, http: &Http) -> Vec<Event<'_>> {
         let mut hard_heavy = self.load_events(http, "15");
 
         let eventim = Eventim::new(self.eventim_slug.as_str());

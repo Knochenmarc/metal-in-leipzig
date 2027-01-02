@@ -27,11 +27,11 @@ impl Anker<'_> {
 }
 
 impl Site for Anker<'_> {
-    fn get_location(&self) -> &Location {
+    fn get_location(&self) -> &Location<'_, '_, '_> {
         self.location.borrow()
     }
 
-    fn fetch_events(&self, http: &Http) -> Vec<Event> {
+    fn fetch_events(&self, http: &Http) -> Vec<Event<'_>> {
         let mut result = Vec::new();
         let mut collected_events = Vec::new();
 

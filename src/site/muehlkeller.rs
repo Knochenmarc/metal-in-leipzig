@@ -22,11 +22,11 @@ impl Muehlkeller<'_> {
 }
 
 impl Site for Muehlkeller<'_> {
-    fn get_location(&self) -> &Location {
+    fn get_location(&self) -> &Location<'_, '_, '_> {
         &self.location
     }
 
-    fn fetch_events(&self, http: &Http) -> Vec<Event> {
+    fn fetch_events(&self, http: &Http) -> Vec<Event<'_>> {
         let mut result = Vec::new();
 
         let band_name_reg = Regex::new(r"(?is)<strong>\s*(.*?)\s*</strong>").unwrap();

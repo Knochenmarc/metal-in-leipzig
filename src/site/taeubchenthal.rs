@@ -26,11 +26,11 @@ impl Taeubchenthal<'_> {
 }
 
 impl Site for Taeubchenthal<'_> {
-    fn get_location(&self) -> &Location {
+    fn get_location(&self) -> &Location<'_, '_, '_> {
         self.location.borrow()
     }
 
-    fn fetch_events(&self, http: &Http) -> Vec<Event> {
+    fn fetch_events(&self, http: &Http) -> Vec<Event<'_>> {
         let mut result = Vec::new();
 
         let html = http.get(&(URL.to_string() + "programm")).unwrap();

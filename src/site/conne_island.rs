@@ -26,11 +26,11 @@ impl<'a> ConneIsland<'_> {
 }
 
 impl<'a> Site for ConneIsland<'_> {
-    fn get_location(&self) -> &Location {
+    fn get_location(&self) -> &Location<'_, '_, '_> {
         self.location.borrow()
     }
 
-    fn fetch_events(&self, http: &Http) -> Vec<Event> {
+    fn fetch_events(&self, http: &Http) -> Vec<Event<'_>> {
         let mut result = Vec::new();
 
         let tix_reg = Regex::new("https://www.tixforgigs.com/de-de/Event/(\\d+)").unwrap();

@@ -34,11 +34,11 @@ impl MVB<'_> {
     }
 }
 impl Site for MVB<'_> {
-    fn get_location(&self) -> &Location {
+    fn get_location(&self) -> &Location<'_, '_, '_> {
         self.location.borrow()
     }
 
-    fn fetch_events(&self, http: &Http) -> Vec<Event> {
+    fn fetch_events(&self, http: &Http) -> Vec<Event<'_>> {
         let mut result = Vec::new();
 
         let url = "https://firestore.googleapis.com/v1/projects/mvb-leipzig-303a7/databases/(default)/documents/events";

@@ -21,7 +21,7 @@ impl Festivals<'_> {
         }
     }
 
-    fn fetch_dark_affair(&self, http: &Http) -> Vec<Event> {
+    fn fetch_dark_affair(&self, http: &Http) -> Vec<Event<'_>> {
         // return vec![];
 
         let start_date = NaiveDate::from_ymd_opt(2026, 5, 22).unwrap();
@@ -80,11 +80,11 @@ impl Festivals<'_> {
 }
 
 impl Site for Festivals<'_> {
-    fn get_location(&self) -> &Location {
+    fn get_location(&self) -> &Location<'_, '_, '_> {
         self.location.borrow()
     }
 
-    fn fetch_events(&self, http: &Http) -> Vec<Event> {
+    fn fetch_events(&self, _http: &Http) -> Vec<Event<'_>> {
         let mut festivals = vec![];
 
         // festivals.extend(self.fetch_dark_affair(http));
